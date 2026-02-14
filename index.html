@@ -3,205 +3,158 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FLower</title>
+    <title>MWEEHEHHE</title>
     <style>
+        :root {
+            --primary-pink: #ff85a2;
+            --dark-pink: #d63384;
+            --soft-bg: #fff0f5;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
-            font-family: 'Georgia', serif;
-            background: linear-gradient(135deg, #ffd6e8 0%, #ffe5f0 50%, #fff0f5 100%);
+            font-family: 'Apple Chancery', cursive, serif;
+            background: radial-gradient(circle, #ffffff 0%, #ffe4ed 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             overflow: hidden;
+            padding: 15px;
         }
-        
-        /* Welcome Screen */
-        #welcomeScreen {
+
+        /* --- Elegant Glassmorphism Containers --- */
+        #welcomeScreen, #canvasContainer {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 40px;
+            box-shadow: 0 25px 45px rgba(255, 105, 180, 0.15);
+            padding: 40px;
             text-align: center;
-            animation: fadeIn 1.5s ease-in;
-            position: relative;
-            padding: 50px;
-            background: rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(10px);
-            border-radius: 30px;
-            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
-            max-width: 600px;
+            max-width: 800px;
+            width: 100%;
+            transition: all 0.8s ease-in-out;
         }
-        
+
         #welcomeScreen.hidden {
-            display: none;
-        }
-        
-        #welcomeScreen::before {
-            content: '';
+            opacity: 0;
+            transform: scale(0.9) translateY(-30px);
+            pointer-events: none;
             position: absolute;
-            top: -30px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 4em;
-            animation: float 3s ease-in-out infinite;
         }
-        
-        #welcomeScreen h1 {
-            color: #d63384;
-            font-size: 2.8em;
-            margin-bottom: 25px;
-            text-shadow: 3px 3px 6px rgba(255, 105, 180, 0.4);
-            animation: heartbeat 1.5s ease-in-out infinite;
-            letter-spacing: 2px;
-        }
-        
-        #welcomeScreen p {
-            color: #c2185b;
-            font-size: 1.6em;
-            margin-bottom: 45px;
-            font-style: italic;
-            text-shadow: 1px 1px 2px rgba(255, 182, 193, 0.5);
-            line-height: 1.6;
-        }
-        
-        #openBtn {
-            padding: 20px 55px;
-            font-size: 1.6em;
-            background: linear-gradient(135deg, #ff69b4, #ff1493, #c71585);
-            color: white;
-            border: 3px solid rgba(255, 255, 255, 0.5);
-            border-radius: 50px;
-            cursor: pointer;
-            font-family: 'Georgia', serif;
-            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-            transition: all 0.3s;
-            font-weight: bold;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        #openBtn::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-        }
-        
-        #openBtn:hover::before {
-            width: 300px;
-            height: 300px;
-        }
-        
-        #openBtn:hover {
-            transform: scale(1.1) translateY(-3px);
-            box-shadow: 0 15px 45px rgba(255, 20, 147, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-        }
-        
-        #openBtn:active {
-            transform: scale(0.98);
-        }
-        
-        @keyframes float {
-            0%, 100% { transform: translateX(-50%) translateY(0px); }
-            50% { transform: translateX(-50%) translateY(-15px); }
-        }
-        
-        @keyframes heartbeat {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        
-        /* Canvas Screen */
+
         #canvasContainer {
-            text-align: center;
             display: none;
-            animation: fadeIn 1s ease-in;
+            opacity: 0;
+            transform: translateY(30px);
         }
-        
+
         #canvasContainer.show {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Typography --- */
+        h1 {
+            color: var(--dark-pink);
+            font-size: clamp(1.5rem, 6vw, 2.8rem);
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        p {
+            color: #b04b6a;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* --- Centered Responsive Canvas --- */
+        .canvas-box {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: inset 0 0 20px rgba(255, 182, 193, 0.2);
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+
+        canvas {
+            width: 100%;
+            height: auto;
             display: block;
         }
-        
-        #canvasContainer h1 {
-            color: #d63384;
-            font-size: 2.5em;
-            margin-bottom: 20px;
-            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
-        }
-        
-        canvas {
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.4);
-            background: white;
-        }
-        
-        .message {
-            color: #c2185b;
-            font-size: 1.2em;
-            margin-top: 15px;
-            font-style: italic;
-        }
-        
-        #replayBtn {
-            margin-top: 20px;
-            padding: 12px 35px;
-            font-size: 1.1em;
-            background: linear-gradient(135deg, #ff69b4, #ff1493);
+
+        /* --- Modern Buttons --- */
+        button {
+            background: linear-gradient(45deg, #ff85a2, #ff4d6d);
             color: white;
             border: none;
-            border-radius: 25px;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
             cursor: pointer;
-            font-family: 'Georgia', serif;
-            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
-            transition: transform 0.2s;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
         }
-        
-        #replayBtn:hover {
-            transform: scale(1.05);
+
+        button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 77, 109, 0.4);
         }
-        
-        #replayBtn:active {
-            transform: scale(0.95);
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* --- Floating Hearts Decor --- */
+        .heart {
+            position: absolute;
+            color: var(--primary-pink);
+            opacity: 0.5;
+            animation: floatHeart 6s linear infinite;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
         }
     </style>
 </head>
 <body>
-    <!-- Welcome Screen -->
+
     <div id="welcomeScreen">
-        <h1> Happy Valentine's Day, Trix!</h1>
-        <p>I have something for you</p>
-        <button id="openBtn">Click here to open</button>
+        <h1>Happy Valentine's Day, Trix!</h1>
+        <p>I prepared something special for you.</p>
+        <button id="openBtn">Open it</button>
     </div>
     
-    <!-- Canvas Container -->
     <div id="canvasContainer">
         <h1>Daraaaa T_T</h1>
-        <canvas id="carnationCanvas" width="700" height="650"></canvas>
+        <div class="canvas-box">
+            <canvas id="carnationCanvas" width="700" height="650"></canvas>
+        </div>
         <p class="message">Imo fav na flower carnation hehe</p>
         <button id="replayBtn">Draw Again</button>
     </div>
     
-    <!-- YouTube Music Player (hidden) -->
     <iframe id="bgMusic" 
-            width="0" 
-            height="0" 
+            width="0" height="0" 
             src="" 
             frameborder="0" 
-            allow="autoplay; encrypted-media" 
-            allowfullscreen
+            allow="autoplay" 
             style="display: none;">
     </iframe>
 
@@ -214,63 +167,46 @@
         const replayBtn = document.getElementById('replayBtn');
         const bgMusic = document.getElementById('bgMusic');
         
-        // *** IMPORTANT: Replace this with your YouTube video ID ***
-        // Example: If YouTube URL is https://www.youtube.com/watch?v=ABCD1234567
-        // Then VIDEO_ID is "ABCD1234567"
-        const YOUTUBE_VIDEO_ID = "IBZN245K0-o"; // Labit - Somebody Far Away
+        const YOUTUBE_VIDEO_ID = "IBZN245K0-o"; 
         
         let drawProgress = 0;
         let isDrawing = false;
-        const drawSpeed = 0.0012;
+        const drawSpeed = 0.0015;
         
-        // Bouquet flowers - 12 carnations
+        // RE-CENTERED BOUQUET: Center is 350
         const flowers = [
-            // Back row
-            { x: 200, y: 150, size: 0.85, delay: 0 },
-            { x: 300, y: 140, size: 0.9, delay: 0.08 },
-            { x: 400, y: 145, size: 0.88, delay: 0.16 },
-            { x: 500, y: 155, size: 0.82, delay: 0.24 },
-            
-            // Middle row
-            { x: 250, y: 100, size: 0.95, delay: 0.32 },
-            { x: 350, y: 85, size: 1.1, delay: 0.4 },
-            { x: 450, y: 95, size: 1, delay: 0.48 },
-            
-            // Front row
-            { x: 220, y: 180, size: 0.9, delay: 0.56 },
-            { x: 320, y: 190, size: 0.95, delay: 0.64 },
-            { x: 420, y: 185, size: 0.92, delay: 0.72 },
-            { x: 480, y: 200, size: 0.87, delay: 0.8 },
-            { x: 280, y: 210, size: 0.85, delay: 0.88 }
+            { x: 350, y: 150, size: 1.1, delay: 0 },    // Center Main
+            { x: 240, y: 180, size: 0.9, delay: 0.1 },  // Left
+            { x: 460, y: 180, size: 0.9, delay: 0.2 },  // Right
+            { x: 350, y: 250, size: 1.0, delay: 0.3 },  // Center Front
+            { x: 280, y: 100, size: 0.85, delay: 0.4 }, // Top Left
+            { x: 420, y: 100, size: 0.85, delay: 0.5 }, // Top Right
+            { x: 190, y: 240, size: 0.8, delay: 0.6 },  // Far Left
+            { x: 510, y: 240, size: 0.8, delay: 0.7 }   // Far Right
         ];
         
         let lineSegments = [];
-        
-        // Open button click
+
         openBtn.addEventListener('click', () => {
             welcomeScreen.classList.add('hidden');
-            canvasContainer.classList.add('show');
+            setTimeout(() => {
+                canvasContainer.style.display = 'flex';
+                setTimeout(() => canvasContainer.classList.add('show'), 50);
+            }, 800);
+            
             isDrawing = true;
-            
-            // Load YouTube video with autoplay
-            if (YOUTUBE_VIDEO_ID !== "YOUR_VIDEO_ID_HERE") {
-                bgMusic.src = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&controls=0`;
-            } else {
-                console.log("Please add your YouTube video ID!");
-            }
-            
+            bgMusic.src = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}`;
             generateLineSegments();
         });
-        
+
+        // --- Logic: Centering the Stems to a Single Bottom Point ---
         function generateLineSegments() {
             lineSegments = [];
-            
-            // Generate stems (converging to center bottom)
             flowers.forEach((flower, idx) => {
                 const stemPoints = [];
                 const steps = 60;
-                const targetX = 350;
-                const targetY = 520;
+                const targetX = 350; // The Bottom Center of Bouquet
+                const targetY = 580; // The Point where they meet
                 
                 for (let i = 0; i <= steps; i++) {
                     const t = i / steps;
@@ -283,119 +219,59 @@
                 lineSegments.push({
                     type: 'stem',
                     points: stemPoints,
-                    color: '#5a7d3a',
-                    width: 4,
+                    color: '#4a6d2c',
+                    width: 5,
                     delay: flower.delay
                 });
-                
-                // Leaves - positioned along the actual stem path
-                // First leaf at 30% down the stem
-                const leaf1Pos = Math.floor(steps * 0.3);
-                if (idx % 2 === 0 && stemPoints[leaf1Pos]) {
+
+                if (idx % 2 === 0) {
                     lineSegments.push({
                         type: 'leaf',
-                        x: stemPoints[leaf1Pos].x - 5,
-                        y: stemPoints[leaf1Pos].y,
-                        angle: -40,
+                        x: stemPoints[25].x,
+                        y: stemPoints[25].y,
+                        angle: idx % 4 === 0 ? -45 : 45,
                         delay: flower.delay + 0.2
                     });
                 }
-                
-                // Second leaf at 50% down the stem
-                const leaf2Pos = Math.floor(steps * 0.5);
-                if (idx % 3 !== 0 && stemPoints[leaf2Pos]) {
-                    lineSegments.push({
-                        type: 'leaf',
-                        x: stemPoints[leaf2Pos].x + 5,
-                        y: stemPoints[leaf2Pos].y,
-                        angle: 35,
-                        delay: flower.delay + 0.3
-                    });
-                }
-                
-                // Third leaf at 70% down the stem (for some flowers)
-                const leaf3Pos = Math.floor(steps * 0.7);
-                if (idx % 4 === 0 && stemPoints[leaf3Pos]) {
-                    lineSegments.push({
-                        type: 'leaf',
-                        x: stemPoints[leaf3Pos].x - 3,
-                        y: stemPoints[leaf3Pos].y,
-                        angle: -30,
-                        delay: flower.delay + 0.35
-                    });
-                }
             });
-            
-            // Generate petals for each flower
+
             flowers.forEach(flower => {
-                const layers = 7;
-                const basePetals = 16;
-                
+                const layers = 6;
                 for (let layer = layers; layer > 0; layer--) {
-                    const radius = (25 + (layers - layer) * 12) * flower.size;
-                    const petalCount = basePetals + (layers - layer) * 2;
-                    
+                    const radius = (20 + (layers - layer) * 10) * flower.size;
+                    const petalCount = 12 + (layers - layer) * 3;
                     for (let i = 0; i < petalCount; i++) {
-                        const angle = (Math.PI * 2 * i) / petalCount + (layer * 0.15);
+                        const angle = (Math.PI * 2 * i) / petalCount + (layer * 0.2);
                         const petal = createPetal(flower.x, flower.y, angle, radius, layer, flower.size);
-                        
                         lineSegments.push({
                             type: 'petal',
                             points: petal.points,
                             color: petal.color,
                             fillColor: petal.fillColor,
-                            width: 1.8,
-                            delay: flower.delay + 0.4 + (layers - layer) * 0.08
+                            width: 1.5,
+                            delay: flower.delay + 0.3 + (layers - layer) * 0.1
                         });
                     }
                 }
-                
-                // Flower center
-                const centerPoints = [];
-                for (let i = 0; i <= 40; i++) {
-                    const angle = (Math.PI * 2 * i) / 40;
-                    const r = 16 * flower.size;
-                    centerPoints.push({
-                        x: flower.x + Math.cos(angle) * r,
-                        y: flower.y + Math.sin(angle) * r
-                    });
-                }
-                
-                lineSegments.push({
-                    type: 'center',
-                    points: centerPoints,
-                    color: '#d6006e',
-                    fillColor: '#ff69b4',
-                    width: 2,
-                    delay: flower.delay + 0.9
-                });
             });
         }
         
         function createPetal(cx, cy, angle, radius, layer, size) {
             const points = [];
-            const steps = 30;
-            const width = (12 + layer * 2.5) * size;
-            
-            // Create ruffled petal shape
+            const steps = 20;
+            const width = (10 + layer * 2) * size;
             for (let i = 0; i <= steps * 2; i++) {
                 const t = i / (steps * 2);
                 let x, y;
-                
                 if (i <= steps) {
-                    // Left side with ruffles
                     const s = i / steps;
-                    const ruffle = Math.sin(s * Math.PI * 4) * 2.5;
-                    x = -width * (1 - s * 0.3) + ruffle;
-                    y = radius * s * 0.9;
+                    x = -width * (1 - s * 0.5) + Math.sin(s * 10) * 2;
+                    y = radius * s;
                 } else {
-                    // Right side with ruffles
                     const s = (i - steps) / steps;
-                    const ruffle = Math.sin((1 - s) * Math.PI * 4) * 2.5;
-                    x = width * (0.7 - s * 0.7) + ruffle;
-                    y = radius * (0.9 + s * 0.1);
+                    x = width * (0.5 - s * 0.5) + Math.sin(s * 10) * 2;
+                    y = radius * (1 - s * 0.1);
                 }
-                
                 const cosA = Math.cos(angle);
                 const sinA = Math.sin(angle);
                 points.push({
@@ -403,126 +279,74 @@
                     y: cy + x * sinA + y * cosA
                 });
             }
-            
-            // Colors - pink carnation shades
-            let color, fillColor;
             const colors = [
-                { edge: '#b30059', fill: '#d6006e' },
-                { edge: '#d6006e', fill: '#ff1493' },
-                { edge: '#ff1493', fill: '#ff69b4' },
-                { edge: '#ff69b4', fill: '#ff85c1' },
-                { edge: '#ff85c1', fill: '#ff99cc' },
-                { edge: '#ff99cc', fill: '#ffb3d9' },
-                { edge: '#ffb3d9', fill: '#ffd6eb' }
+                { edge: '#880e4f', fill: '#ad1457' },
+                { edge: '#c2185b', fill: '#d81b60' },
+                { edge: '#d81b60', fill: '#e91e63' },
+                { edge: '#e91e63', fill: '#f06292' },
+                { edge: '#f06292', fill: '#f48fb1' },
+                { edge: '#f8bbd0', fill: '#fce4ec' }
             ];
-            
             const colorIdx = Math.min(layer - 1, colors.length - 1);
-            color = colors[colorIdx].edge;
-            fillColor = colors[colorIdx].fill;
-            
-            return { points, color, fillColor };
+            return { points, color: colors[colorIdx].edge, fillColor: colors[colorIdx].fill };
         }
         
         function drawSegment(segment, progress) {
-            const segProgress = Math.max(0, Math.min(1, (progress - segment.delay) * 2));
+            const segProgress = Math.max(0, Math.min(1, (progress - segment.delay) * 1.5));
             if (segProgress <= 0) return;
-            
+
             if (segment.type === 'stem') {
-                const pointsToDraw = Math.floor(segment.points.length * segProgress);
-                if (pointsToDraw < 2) return;
-                
+                const len = Math.floor(segment.points.length * segProgress);
+                if (len < 2) return;
                 ctx.strokeStyle = segment.color;
                 ctx.lineWidth = segment.width;
                 ctx.lineCap = 'round';
-                ctx.lineJoin = 'round';
-                
                 ctx.beginPath();
                 ctx.moveTo(segment.points[0].x, segment.points[0].y);
-                for (let i = 1; i < pointsToDraw; i++) {
-                    ctx.lineTo(segment.points[i].x, segment.points[i].y);
-                }
+                for (let i = 1; i < len; i++) ctx.lineTo(segment.points[i].x, segment.points[i].y);
                 ctx.stroke();
-            }
-            else if (segment.type === 'leaf') {
-                if (segProgress < 0.8) return;
-                
+            } else if (segment.type === 'leaf') {
                 ctx.save();
                 ctx.translate(segment.x, segment.y);
                 ctx.rotate(segment.angle * Math.PI / 180);
-                
-                const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, 35);
-                gradient.addColorStop(0, '#7cb342');
-                gradient.addColorStop(1, '#558b2f');
-                ctx.fillStyle = gradient;
-                
+                ctx.fillStyle = '#689f38';
                 ctx.beginPath();
-                ctx.ellipse(0, 0, 35, 15, 0, 0, Math.PI * 2);
+                ctx.ellipse(0, 0, 25 * segProgress, 10 * segProgress, 0, 0, Math.PI * 2);
                 ctx.fill();
-                
-                ctx.strokeStyle = '#33691e';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.moveTo(-30, 0);
-                ctx.lineTo(30, 0);
-                ctx.stroke();
-                
                 ctx.restore();
-            }
-            else if (segment.type === 'petal' || segment.type === 'center') {
-                const pointsToDraw = Math.floor(segment.points.length * segProgress);
-                if (pointsToDraw < 2) return;
-                
-                // Fill when mostly complete
-                if (segProgress > 0.8 && segment.fillColor) {
+            } else if (segment.type === 'petal') {
+                const len = Math.floor(segment.points.length * segProgress);
+                if (len < 2) return;
+                if (segProgress > 0.9) {
                     ctx.fillStyle = segment.fillColor;
                     ctx.beginPath();
                     ctx.moveTo(segment.points[0].x, segment.points[0].y);
-                    for (let i = 1; i < segment.points.length; i++) {
-                        ctx.lineTo(segment.points[i].x, segment.points[i].y);
-                    }
-                    ctx.closePath();
+                    for (let i = 1; i < segment.points.length; i++) ctx.lineTo(segment.points[i].x, segment.points[i].y);
                     ctx.fill();
                 }
-                
-                // Draw outline
                 ctx.strokeStyle = segment.color;
                 ctx.lineWidth = segment.width;
-                ctx.lineCap = 'round';
-                ctx.lineJoin = 'round';
-                
                 ctx.beginPath();
                 ctx.moveTo(segment.points[0].x, segment.points[0].y);
-                for (let i = 1; i < pointsToDraw; i++) {
-                    ctx.lineTo(segment.points[i].x, segment.points[i].y);
-                }
+                for (let i = 1; i < len; i++) ctx.lineTo(segment.points[i].x, segment.points[i].y);
                 ctx.stroke();
             }
         }
         
         function animate() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            
             lineSegments.forEach(seg => drawSegment(seg, drawProgress));
-            
             if (isDrawing) {
                 drawProgress += drawSpeed;
-                
                 const maxDelay = Math.max(...lineSegments.map(s => s.delay || 0));
-                if (drawProgress >= maxDelay + 2) {
-                    isDrawing = false;
-                }
+                if (drawProgress >= maxDelay + 1) isDrawing = false;
             }
-            
             requestAnimationFrame(animate);
         }
         
         replayBtn.addEventListener('click', () => {
             drawProgress = 0;
             isDrawing = true;
-            // Restart YouTube video
-            if (YOUTUBE_VIDEO_ID !== "YOUR_VIDEO_ID_HERE") {
-                bgMusic.src = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&controls=0`;
-            }
             generateLineSegments();
         });
         
